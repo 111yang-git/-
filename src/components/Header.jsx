@@ -15,6 +15,7 @@ export default function Header({ route }) {
   const isStyles = route.path === 'category'
   const isAdmin = route.path === 'admin'
   const isGen = route.path === 'generate'
+  const isFrames = route.path === 'frameworks'
 
   // 「全部风格」：首页即风格总览，点击直接定位到风格收录区；不在首页则先回首页再滚动
   const goStyles = (e) => {
@@ -39,6 +40,7 @@ export default function Header({ route }) {
         <nav className="header-nav">
           <a href="#/" className={isHome ? 'active' : ''}>首页</a>
           <a href="#/" onClick={goStyles} className={isStyles ? 'active' : ''}>全部风格</a>
+          <a href="#/frameworks" className={isFrames ? 'active' : ''}>品牌框架</a>
           <a href="#/generate" className={'nav-gen' + (isGen ? ' active' : '')}>AI 生成</a>
           <a href="#/admin" className={'nav-admin' + (isAdmin ? ' active' : '')}>管理</a>
         </nav>

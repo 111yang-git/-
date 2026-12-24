@@ -6,6 +6,7 @@ import Preview from './pages/Preview.jsx'
 import Search from './pages/Search.jsx'
 import Admin from './pages/Admin.jsx'
 import Generate from './pages/Generate.jsx'
+import Frameworks from './pages/Frameworks.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 
@@ -16,6 +17,7 @@ import Footer from './components/Footer.jsx'
 //   #/search/:q      全站搜索结果页
 //   #/admin          收录管理后台
 //   #/generate       AI 生成工坊
+//   #/frameworks     品牌框架（10 个品牌官网骨架）
 function parseHash() {
   const raw = window.location.hash.replace(/^#/, '') || '/'
   const parts = raw.split('/').filter(Boolean)
@@ -43,6 +45,7 @@ export default function App() {
   else if (route.path === 'search') page = <Search key={route.param} query={decodeURIComponent(route.param)} />
   else if (route.path === 'admin') page = <Admin />
   else if (route.path === 'generate') page = <Generate />
+  else if (route.path === 'frameworks') page = <Frameworks />
   else page = <Home />
 
   return (

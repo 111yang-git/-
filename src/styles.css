@@ -890,3 +890,65 @@ body::after {
   .admin-toolbar select { flex: 1; }
 }
 
+
+/* ---------- 品牌框架（独立功能：10 个品牌官网骨架） ---------- */
+.fw-note {
+  color: var(--muted); font-size: 13.5px; line-height: 1.9;
+  margin: -4px 0 22px; max-width: 46em;
+}
+.fw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.fw-card {
+  display: flex; flex-direction: column; gap: 10px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px 16px; font-family: inherit; color: inherit; cursor: pointer;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.fw-card:hover { transform: translateY(-2px); border-color: #d9d5ca; box-shadow: var(--shadow-1); }
+.fw-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; letter-spacing: .14em; color: var(--muted); }
+.fw-name { display: flex; align-items: baseline; gap: 10px; font-family: var(--serif); font-size: 21px; letter-spacing: .04em; }
+.fw-name em { font-style: normal; font-family: var(--sans); font-size: 10.5px; letter-spacing: .22em; color: var(--muted); }
+.fw-colors { display: flex; gap: 6px; }
+.fw-colors i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(27, 29, 33, .1); }
+.fw-open { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+.fw-card:hover .fw-open { text-decoration: underline; }
+
+.fw-modal {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(20, 19, 17, .55); backdrop-filter: blur(4px);
+  display: flex; flex-direction: column; padding: clamp(10px, 2.4vw, 24px);
+}
+.fw-modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--surface); border-radius: 12px 12px 0 0; padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.fw-modal-title { display: flex; align-items: baseline; gap: 10px; }
+.fw-modal-title b { font-family: var(--serif); font-size: 16px; letter-spacing: .04em; }
+.fw-modal-title span { font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+.fw-modal-tools { display: flex; align-items: center; gap: 10px; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button {
+  border: none; background: transparent; font-family: inherit; font-size: 12px;
+  padding: 5px 13px; cursor: pointer; color: var(--muted); transition: background .2s, color .2s;
+}
+.seg button.on { background: var(--ink); color: #fff; }
+.fw-close {
+  width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  transition: border-color .2s, color .2s;
+}
+.fw-close:hover { border-color: var(--ink); color: var(--ink); }
+.fw-stage {
+  flex: 1; min-height: 0; display: flex; justify-content: center;
+  background: #fff; border-radius: 0 0 12px 12px; overflow: auto;
+}
+.fw-stage iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+.fw-stage.mobile iframe { width: 390px; max-width: 100%; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+
+@media (max-width: 720px) {
+  .fw-grid { grid-template-columns: 1fr; }
+  .fw-modal { padding: 0; }
+  .fw-modal-head { border-radius: 0; }
+  .fw-stage { border-radius: 0; }
+  .fw-stage.mobile iframe { width: 100%; }
+}
