@@ -1,0 +1,17 @@
+# 依赖与构建产物
+node_modules/
+dist/
+server/target/
+
+# 运行时产物
+server/uploads/
+.tmp/
+*.log
+
+# 本地环境变量与编辑器配置
+.env
+.env.local
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

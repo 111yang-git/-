@@ -1,0 +1,32 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: wsg-server
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # createDatabaseIfNotExist：首次启动自动建库
+    url: jdbc:mysql://127.0.0.1:3306/web_style_gallery?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:123456}
+  sql:
+    init:
+      mode: always
+      encoding: utf-8
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+# 封面截图上传目录（相对后端工作目录）
+wsg:
+  upload-dir: ./uploads
+  ai:
+    base-url: https://api.deepseek.com
+    model: ${DEEPSEEK_MODEL:deepseek-flash}
+    # 密钥只从环境变量读取，不落盘、不入日志
+    api-key: ${DEEPSEEK_API_KEY:}
+    # 测试专用流式 mock（WSG_AI_MOCK=1 启用，仅用于回归验证，生产保持 0）
+    mock: ${WSG_AI_MOCK:0}
+    timeout-seconds: 120
