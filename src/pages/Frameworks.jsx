@@ -1,19 +1,13 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { frameworks } from '../data/frameworks.js'
 
 // 单行里的一个界面预览：与首页风格收录同款卡片（3:2 缩略 + 角标）
+// variant: 空 = 首屏 / mid = 中部 / bottom = 底部，靠位移同一张长图实现
 function FrameThumb({ item, variant, title, onClick }) {
-  const phone = variant === 'phone'
   return (
     <button type="button" className="preview-card" onClick={() => onClick(item.id)}>
-      <span className={'preview-thumb' + (phone ? ' phone' : '')}>
-        {phone ? (
-          <span className="phone-frame">
-            <iframe title={item.name + ' ' + title + ' 缩略预览'} srcDoc={item.html} sandbox="" tabIndex={-1} aria-hidden="true" />
-          </span>
-        ) : (
-          <iframe title={item.name + ' ' + title + ' 缩略预览'} srcDoc={item.html} sandbox="" tabIndex={-1} aria-hidden="true" />
-        )}
+      <span className={'preview-thumb tall ' + (variant || '')}>
+        <iframe title={item.name + ' ' + title + ' 缩略预览'} srcDoc={item.html} sandbox="" tabIndex={-1} aria-hidden="true" />
         <span className="preview-badge ai">框架</span>
         <span className="preview-open">打开预览 →</span>
       </span>
@@ -53,14 +47,14 @@ export default function Frameworks() {
             <span className="en">Frameworks</span>
           </div>
           <p className="fw-note">
-            10 套结构完全不同的页面骨架，每套都给出桌面首屏与窄屏视图两张实时预览，点开可看整页并切换视口。
+            10 套结构完全不同的页面骨架，每套都有两屏以上内容与页脚；这里给首屏、中部、底部三段实时预览，点开可看整页并切换视口。
           </p>
 
           <div className="style-list">
             <div className="style-list-head">
               <div>
                 <h3>框架总览</h3>
-                <p>共 {frameworks.length} 套骨架 · 桌面与窄屏双预览</p>
+                <p>共 {frameworks.length} 套骨架 · 每套三段预览</p>
               </div>
               <span className="style-list-tip">点击界面预览即可打开</span>
             </div>
@@ -73,7 +67,7 @@ export default function Frameworks() {
                   <p>{f.note}</p>
                   <div className="style-meta">
                     <span>{f.use}</span>
-                    <span>桌面 + 窄屏</span>
+                    <span>首屏 / 中部 / 底部</span>
                   </div>
                   <button className="style-more fw-open-btn" type="button" onClick={() => open(f.id)}>
                     打开框架 →
@@ -81,21 +75,9 @@ export default function Frameworks() {
                 </div>
 
                 <div className="preview-grid">
-                  <FrameThumb item={f} title="桌面首屏" onClick={open} />
-                  <FrameThumb item={f} variant="phone" title="窄屏视图" onClick={open} />
-                  <button type="button" className="preview-card fw-cta" onClick={() => open(f.id)}>
-                    <span className="preview-thumb fw-cta-thumb">
-                      <span className="fw-cta-colors">
-                        {f.colors.map((c, k) => <i key={k} style={{ background: c }} />)}
-                      </span>
-                      <span className="fw-cta-text">打开整页<br />可切桌面 / 手机</span>
-                      <span className="preview-open">打开预览 →</span>
-                    </span>
-                    <span className="preview-cap">
-                      <b>打开框架</b>
-                      <small>{f.use}</small>
-                    </span>
-                  </button>
+                  <FrameThumb item={f} title="首屏" onClick={open} />
+                  <FrameThumb item={f} variant="mid" title="中部" onClick={open} />
+                  <FrameThumb item={f} variant="bottom" title="底部" onClick={open} />
                 </div>
               </article>
             ))}
