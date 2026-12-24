@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    网页风格集 · 全局样式
    设计基调：暖纸色底 + 墨色文字 + 衬线大标题，克制但精致
    ============================================================ */
@@ -973,3 +973,28 @@ body::after {
 @media (max-width: 620px) {
   .fw-entry { align-items: flex-start; flex-direction: column; gap: 10px; }
 }
+
+/* ---------- 网页框架：行内三段界面预览 ---------- */
+.preview-thumb.mid iframe { transform: scale(0.25) translateY(-30%); }
+.preview-thumb.bottom iframe { transform: scale(0.25) translateY(-60%); }
+.fw-open-btn { background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; text-align: left; }
+@media (max-width: 900px) {
+  .style-list-head { flex-direction: column; gap: 6px; align-items: flex-start; }
+}
+
+/* 网页框架：行内窄屏预览与打开卡 */
+.preview-thumb.phone { background: #efede7; }
+.preview-thumb.phone .phone-frame {
+  position: absolute; left: 50%; top: 9px; width: 390px; height: 820px;
+  transform: translateX(-50%) scale(0.19); transform-origin: top center;
+  border: 1px solid #d9d4c9; border-radius: 12px; overflow: hidden; background: #fff;
+  box-shadow: 0 6px 14px rgba(27, 29, 33, .1);
+}
+.preview-thumb.phone .phone-frame iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff;
+  transform: none;
+}
+.fw-cta-thumb { display: flex; flex-direction: column; justify-content: space-between; padding: 14px; background: #f8f6f1; }
+.fw-cta-colors { display: flex; gap: 6px; }
+.fw-cta-colors i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(27, 29, 33, .1); }
+.fw-cta-text { font-size: 12.5px; line-height: 1.7; color: var(--muted); letter-spacing: .02em; }

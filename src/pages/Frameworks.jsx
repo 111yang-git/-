@@ -1,7 +1,31 @@
 import { useEffect, useState } from 'react'
 import { frameworks } from '../data/frameworks.js'
 
-// 网页框架：10 套结构各异的页面骨架，点卡片在弹层预览，可切桌面/手机
+// 单行里的一个界面预览：与首页风格收录同款卡片（3:2 缩略 + 角标）
+function FrameThumb({ item, variant, title, onClick }) {
+  const phone = variant === 'phone'
+  return (
+    <button type="button" className="preview-card" onClick={() => onClick(item.id)}>
+      <span className={'preview-thumb' + (phone ? ' phone' : '')}>
+        {phone ? (
+          <span className="phone-frame">
+            <iframe title={item.name + ' ' + title + ' 缩略预览'} srcDoc={item.html} sandbox="" tabIndex={-1} aria-hidden="true" />
+          </span>
+        ) : (
+          <iframe title={item.name + ' ' + title + ' 缩略预览'} srcDoc={item.html} sandbox="" tabIndex={-1} aria-hidden="true" />
+        )}
+        <span className="preview-badge ai">框架</span>
+        <span className="preview-open">打开预览 →</span>
+      </span>
+      <span className="preview-cap">
+        <b>{title}</b>
+        <small>{item.name} · {item.use}</small>
+      </span>
+    </button>
+  )
+}
+
+// 网页框架：与首页风格收录同样的行式展示（左标签 + 右侧界面预览），点开进入弹层
 export default function Frameworks() {
   const [openId, setOpenId] = useState(null)
   const [device, setDevice] = useState('desktop')
@@ -29,26 +53,51 @@ export default function Frameworks() {
             <span className="en">Frameworks</span>
           </div>
           <p className="fw-note">
-            10 套结构完全不同的页面骨架：栅格拼图、通栏分段、左栏后台、杂志编辑、瀑布流、分屏图文、横滑轨道、窄栏阅读、表单转化、数据看板。
-            只有版式与组件语言，内容一律留白，点开可切桌面/手机查看。
+            10 套结构完全不同的页面骨架，每套都给出桌面首屏与窄屏视图两张实时预览，点开可看整页并切换视口。
           </p>
 
-          <div className="fw-grid">
+          <div className="style-list">
+            <div className="style-list-head">
+              <div>
+                <h3>框架总览</h3>
+                <p>共 {frameworks.length} 套骨架 · 桌面与窄屏双预览</p>
+              </div>
+              <span className="style-list-tip">点击界面预览即可打开</span>
+            </div>
+
             {frameworks.map((f, i) => (
-              <button className="fw-card" key={f.id} onClick={() => open(f.id)} type="button">
-                <div className="fw-head">
-                  <span className="fw-index">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="fw-type">{f.use}</span>
+              <article className="style-block" key={f.id}>
+                <div className="style-label">
+                  <span className="style-index">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{f.name}</h3>
+                  <p>{f.note}</p>
+                  <div className="style-meta">
+                    <span>{f.use}</span>
+                    <span>桌面 + 窄屏</span>
+                  </div>
+                  <button className="style-more fw-open-btn" type="button" onClick={() => open(f.id)}>
+                    打开框架 →
+                  </button>
                 </div>
-                <div className="fw-name">{f.name}</div>
-                <p className="fw-desc">{f.note}</p>
-                <div className="fw-colors">
-                  {f.colors.map((c, k) => (
-                    <i key={k} style={{ background: c }} />
-                  ))}
+
+                <div className="preview-grid">
+                  <FrameThumb item={f} title="桌面首屏" onClick={open} />
+                  <FrameThumb item={f} variant="phone" title="窄屏视图" onClick={open} />
+                  <button type="button" className="preview-card fw-cta" onClick={() => open(f.id)}>
+                    <span className="preview-thumb fw-cta-thumb">
+                      <span className="fw-cta-colors">
+                        {f.colors.map((c, k) => <i key={k} style={{ background: c }} />)}
+                      </span>
+                      <span className="fw-cta-text">打开整页<br />可切桌面 / 手机</span>
+                      <span className="preview-open">打开预览 →</span>
+                    </span>
+                    <span className="preview-cap">
+                      <b>打开框架</b>
+                      <small>{f.use}</small>
+                    </span>
+                  </button>
                 </div>
-                <span className="fw-open">打开框架 →</span>
-              </button>
+              </article>
             ))}
           </div>
         </div>
