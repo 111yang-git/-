@@ -18,6 +18,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 网页框架入口：点进去是独立页面 */}
+      <section className="section fw-entry-section">
+        <div className="container">
+          <a className="fw-entry" href="#/frameworks">
+            <div className="fw-entry-main">
+              <span className="fw-entry-kicker">FRAMEWORKS</span>
+              <b>网页框架 · 10 套</b>
+              <span className="fw-entry-desc">十种结构不同的页面骨架：后台、杂志、瀑布流、看板…点开可切桌面与手机</span>
+            </div>
+            <span className="fw-entry-go">进入 →</span>
+          </a>
+        </div>
+      </section>
+
       <Async loading={loading} error={error} onRetry={refresh} skeleton={4}>
         <section className="section styles-section" id="styles">
           <div className="container">
